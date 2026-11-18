@@ -2,11 +2,6 @@ import { findLocalizedRoute } from '../i18n/routeMap';
 
 export type Locale = 'en' | 'pt';
 
-export type NavItem = {
-  label: string;
-  href: string;
-};
-
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -42,14 +37,11 @@ export const profileMetrics = {
 
 export const siteContent = {
   en: {
-    name: 'Luis Maciel',
+    name: 'Luís Maciel',
     title: 'Technical Lead | Senior Software Engineer',
     description:
       'I help engineering teams design, modernize and build reliable software systems. I also mentor software engineers who want to grow into stronger technical leaders.',
-    nav: [
-      { label: 'Services', href: '/services/' }
-    ] as NavItem[],
-    contactCta: { label: 'Get in touch', href: '/contact/' },
+    contactCta: { label: 'Get in touch', shortLabel: 'Contact', href: '/contact/' },
     hero: {
       eyebrow: 'Software Engineering & Technical Leadership',
       title: 'Creating solutions.',
@@ -66,6 +58,7 @@ export const siteContent = {
       items: [
         { value: profileMetrics.yearsExperience, suffix: '+', label: 'Years of Experience' },
         { value: profileMetrics.certifications, suffix: '×', label: 'Certifications' },
+        { value: profileMetrics.projectsDelivered, suffix: '+', label: 'Projects Delivered' },
         { value: '∞', suffix: '', label: 'Problems Solved' }
       ]
     },
@@ -260,14 +253,11 @@ export const siteContent = {
     ] as ContactLink[]
   },
   pt: {
-    name: 'Luis Maciel',
+    name: 'Luís Maciel',
     title: 'Lider Técnico | Engenheiro de Software Senior',
     description:
       'Ajudo times de engenharia a desenhar, modernizar e construir sistemas confiáveis. Também mentoro engenheiros que querem crescer em liderança técnica.',
-    nav: [
-      { label: 'Serviços', href: '/pt/servicos/' }
-    ] as NavItem[],
-    contactCta: { label: 'Entre em contato', href: '/pt/contato/' },
+    contactCta: { label: 'Entre em contato', shortLabel: 'Contato', href: '/pt/contato/' },
     hero: {
       eyebrow: 'Engenharia de Software & Liderança Técnica',
       title: 'Criando soluções.',
@@ -284,6 +274,7 @@ export const siteContent = {
       items: [
         { value: profileMetrics.yearsExperience, suffix: '+', label: 'Anos de Experiência' },
         { value: profileMetrics.certifications, suffix: '×', label: 'Certificações' },
+        { value: profileMetrics.projectsDelivered, suffix: '+', label: 'Projetos Entregues' },
         { value: '∞', suffix: '', label: 'Problemas Resolvidos' }
       ]
     },
