@@ -64,134 +64,131 @@ export const siteContent = {
     },
     services: {
       positioning:
-        'Helping engineering teams design, modernize, and build reliable software systems through independent architectural guidance and practical technical assessments.',
+        'Independent architecture guidance and technical assessments for reliable, modern systems.',
       audience:
-        'CTOs, technical founders, engineering managers, startups, scale-ups, and teams modernizing legacy systems.',
+        'CTOs, founders, engineering leaders, and teams modernizing legacy systems.',
       areas: [
         {
           title: 'Software Architecture & System Design',
           description:
-            'Architecture reviews, system design, distributed systems, API and integration strategies, trade-off analysis, and Architecture Decision Records (ADRs).'
+            'System design, distributed systems, APIs, integrations, and architecture decisions.'
         },
         {
           title: 'Cloud Engineering & Infrastructure',
           description:
-            'Cloud architecture assessments, Infrastructure as Code (IaC) practices, migration planning, and cost, security, and reliability reviews.'
+            'Cloud architecture, IaC, migration planning, cost, security, and reliability.'
         },
         {
           title: 'Application Modernization',
           description:
-            'Legacy system assessments, incremental migration strategies, pragmatic monolith decomposition, and technical debt prioritization.'
+            'Legacy assessments, incremental migration, monolith decomposition, and tech-debt priorities.'
         },
         {
           title: 'DevOps & Reliability Engineering',
           description:
-            'CI/CD improvements, deployment strategy reviews, observability, resilience practices, operational readiness, and developer experience.'
+            'CI/CD, deployments, observability, resilience, and developer experience.'
         },
         {
           title: 'Engineering Advisory',
           description:
-            'Technical decision support, engineering process reviews, documentation standards, and technical leadership support.'
+            'Engineering culture, team practices, documentation, and technical leadership.'
+        },
+        {
+          title: 'Agentic Development',
+          description:
+            'AI agent workflows, tool integrations, evaluation, and production safeguards.'
         }
       ],
       packages: [
         {
           title: 'Architecture Review',
-          scope: 'Independent evaluation of an existing system or proposed architecture.',
+          scope: 'Independent review of an existing system or proposed architecture.',
           deliverables: ['Risk and bottleneck analysis', 'Trade-off evaluation', 'Prioritized recommendations']
         },
         {
           title: 'Technical Assessment',
-          scope: 'Targeted diagnostic of an architecture, cloud/IaC, or delivery challenge.',
-          deliverables: ['Current-state diagnostic', 'Actionable improvement roadmap']
+          scope: 'Focused diagnosis of one architecture, cloud/IaC, or delivery challenge.',
+          deliverables: ['Key findings', 'Prioritized improvement roadmap']
         },
         {
           title: 'Engineering Advisory',
-          scope: 'Recurring technical guidance for ongoing architecture decisions and initiatives.',
-          deliverables: ['Regular architecture and design discussions', 'Technical leadership support']
+          scope: 'Ongoing guidance for architecture decisions and technical initiatives.',
+          deliverables: ['Regular design sessions', 'Technical leadership support']
         }
       ],
       mentoring: {
         positioning:
-          'Practical 1:1 mentoring for software engineers focused on technical growth, leadership readiness, and international career transitions.',
+          '1:1 mentoring for technical growth, leadership, and international career moves.',
         credibility:
-          'Grounded in {years}+ years of software engineering and Technical Lead experience across distributed systems, cloud infrastructure, production reliability, internal engineering standards (Engineering Handbook and Tech Radar), and firsthand international relocation.',
+          'Based on {years}+ years as an engineer and Technical Lead in distributed systems, cloud, reliability, engineering standards, and international relocation.',
         groups: [
           {
             id: 'career',
             title: 'Career Growth Mentoring',
             audience:
-              'Individual contributors progressing from junior roles to team-level technical leadership.',
+              'Engineers growing from junior roles into team-level technical leadership.',
             stages: [
               {
                 title: 'Junior → Mid-level',
                 description:
-                  'Become an autonomous contributor through clean code, maintainable design, automated testing, API and database fundamentals, debugging, and structured delivery habits.'
+                  'Build autonomy through maintainable code, testing, APIs, databases, debugging, and reliable delivery.'
               },
               {
                 title: 'Mid-level → Senior Engineer',
                 description:
-                  'Develop system design judgment, distributed architecture skills, cloud and IaC practices, production observability, incident triage, and written technical proposals such as ADRs and RFCs.'
+                  'Strengthen system design, distributed systems, cloud/IaC, observability, incident response, ADRs, and RFCs.'
               },
               {
                 title: 'Senior Engineer → Tech Lead',
                 description:
-                  'Shift from individual delivery to team-level technical leadership: facilitate design decisions, align with Product Owners and stakeholders, mentor peers, and balance technical quality with delivery.'
+                  'Lead design decisions, align stakeholders, mentor peers, and balance engineering quality with delivery.'
               }
             ],
             focusAreas: [],
             deliverables: [
-              'Annotated code or architecture reviews',
-              'Mock system design or leadership scenarios',
-              'Structured 30-60-90 day growth roadmap'
-            ],
-            disclaimer: ''
+              'Code and architecture reviews',
+              'Mock system-design and leadership exercises',
+              '30/60/90-day growth plan'
+            ]
           },
           {
             id: 'international',
             title: 'International Engineering Career Mentoring',
             audience:
-              'Software engineers pursuing cross-border roles or relocation into international engineering teams.',
+              'Engineers targeting roles abroad or international teams.',
             stages: [],
             focusAreas: [
-              'Positioning CVs and professional profiles for international recruiters and hiring standards.',
-              'Preparing for multi-stage technical and behavioral interview loops in English.',
-              'Communicating architectural decisions and trade-offs clearly in cross-cultural, distributed teams.'
+              'Position your CV and profile for international hiring.',
+              'Prepare for technical and behavioral interviews in English.',
+              'Communicate design trade-offs across distributed teams.'
             ],
             deliverables: [
-              'Line-by-line English CV and profile rewrite',
-              'Targeted international job-search and interview readiness checklist'
-            ],
-            disclaimer:
-              'Practical career experience sharing only; this does not constitute legal, tax, visa, or immigration advice.'
+              'English CV and profile review',
+              'International job-search and interview checklist'
+            ]
           }
         ],
         formats: [
           {
             title: 'Diagnostic Session',
             tier: 'Entry',
-            cadence: 'Single 60-minute live session, async pre-review, and written action plan.'
+            cadence: 'One 60-minute session, pre-review, and written action plan.'
           },
           {
             title: '4-Week Focus Sprint',
             tier: 'Kickoff',
-            cadence: 'Four 60-minute weekly sessions, async check-ins, and a 30-day milestone plan.'
+            cadence: 'Four weekly 60-minute sessions, async check-ins, and a 30-day plan.'
           },
           {
-            title: 'Bi-Weekly Growth Retainer',
+            title: 'Twice-Monthly Growth Retainer',
             tier: 'Core Continuity',
-            cadence: 'Two 60-minute sessions per month plus async reviews; month-to-month, pause or cancel anytime.'
+            cadence: 'Two monthly 60-minute sessions plus async reviews. Pause or cancel anytime.'
           },
           {
             title: 'Async Continuity Retainer',
             tier: 'Low-Touch',
-            cadence: 'Async code, ADR, or CV reviews plus one 30-minute monthly check-in.'
+            cadence: 'Async code, ADR, or CV reviews plus a 30-minute monthly check-in.'
           }
-        ],
-        boundaries: [
-          'Mentoring is grounded strictly in demonstrated Technical Lead experience; it does not claim Staff or Principal Engineer coaching.',
-          'No guarantees of job offers, visa approvals, promotions, or salary outcomes.',
-          'No ghostwriting take-home coding tests or live interview assistance.'
         ]
       }
     },
@@ -280,134 +277,131 @@ export const siteContent = {
     },
     services: {
       positioning:
-        'Apoio equipes de engenharia a projetar, modernizar e construir sistemas de software confiáveis por meio de orientação arquitetural independente e avaliações técnicas práticas.',
+        'Orientação arquitetural independente e avaliações técnicas para sistemas confiáveis e modernos.',
       audience:
-        'CTOs, fundadores técnicos, gestores de engenharia, startups, scale-ups e equipes modernizando sistemas legados.',
+        'CTOs, fundadores, líderes de engenharia e equipes modernizando sistemas legados.',
       areas: [
         {
           title: 'Arquitetura de Software e Design de Sistemas',
           description:
-            'Revisões de arquitetura, design de sistemas, sistemas distribuídos, estratégias de APIs e integrações, análise de trade-offs e registros de decisão arquitetural (ADRs).'
+            'Design de sistemas, sistemas distribuídos, APIs, integrações e decisões arquiteturais.'
         },
         {
           title: 'Engenharia em Cloud e Infraestrutura',
           description:
-            'Avaliações de arquitetura em cloud, práticas de Infraestrutura como Código (IaC), planejamento de migração e revisões de custos, segurança e confiabilidade.'
+            'Arquitetura cloud, IaC, planejamento de migração, custos, segurança e confiabilidade.'
         },
         {
           title: 'Modernização de Aplicações',
           description:
-            'Avaliações de sistemas legados, estratégias de migração incremental, decomposição pragmática de monólitos e priorização de dívida técnica.'
+            'Sistemas legados, migração incremental, decomposição de monólitos e priorização da dívida técnica.'
         },
         {
           title: 'DevOps e Engenharia de Confiabilidade',
           description:
-            'Melhorias em CI/CD, revisão de estratégias de deploy, observabilidade, práticas de resiliência, prontidão operacional e experiência de desenvolvimento.'
+            'CI/CD, deploy, observabilidade, resiliência e experiência de desenvolvimento.'
         },
         {
           title: 'Assessoria em Engenharia',
           description:
-            'Apoio a decisões técnicas, revisão de processos de engenharia, padrões de documentação e suporte à liderança técnica.'
+            'Cultura de engenharia, práticas de equipe, documentação e liderança técnica.'
+        },
+        {
+          title: 'Desenvolvimento com Agentes de IA',
+          description:
+            'Fluxos com agentes de IA, integração de ferramentas, avaliação e segurança em produção.'
         }
       ],
       packages: [
         {
           title: 'Revisão de Arquitetura',
-          scope: 'Avaliação independente de um sistema existente ou de uma arquitetura proposta.',
+          scope: 'Revisão independente de um sistema ou arquitetura proposta.',
           deliverables: ['Análise de riscos e gargalos', 'Avaliação de trade-offs', 'Recomendações priorizadas']
         },
         {
           title: 'Avaliação Técnica',
-          scope: 'Diagnóstico direcionado de um desafio de arquitetura, cloud/IaC ou fluxo de entrega.',
-          deliverables: ['Diagnóstico do estado atual', 'Roteiro prático de melhorias']
+          scope: 'Diagnóstico de um desafio específico de arquitetura, cloud/IaC ou entrega.',
+          deliverables: ['Principais descobertas', 'Roteiro priorizado de melhorias']
         },
         {
           title: 'Assessoria em Engenharia',
-          scope: 'Orientação técnica recorrente para decisões e iniciativas arquiteturais em andamento.',
-          deliverables: ['Conversas regulares sobre arquitetura e design', 'Suporte à liderança técnica']
+          scope: 'Orientação contínua para decisões arquiteturais e iniciativas técnicas.',
+          deliverables: ['Sessões regulares de design', 'Suporte à liderança técnica']
         }
       ],
       mentoring: {
         positioning:
-          'Mentoria prática 1:1 para profissionais de engenharia de software com foco em crescimento técnico, preparação para liderança e transições internacionais de carreira.',
+          'Mentoria 1:1 para crescimento técnico, liderança e carreira internacional.',
         credibility:
-          'Fundamentada em {years}+ anos de experiência em engenharia de software e como Technical Lead em sistemas distribuídos, infraestrutura cloud, confiabilidade em produção, padrões internos de engenharia (Engineering Handbook e Tech Radar) e experiência própria de mudança internacional.',
+          'Baseada em {years}+ anos como engenheiro e Technical Lead em sistemas distribuídos, cloud, confiabilidade, padrões de engenharia e mudança internacional.',
         groups: [
           {
             id: 'career',
             title: 'Mentoria para crescimento na carreira',
             audience:
-              'Profissionais individuais que avançam de posições júnior para responsabilidades de liderança técnica no time.',
+              'Profissionais que avançam de posições júnior para liderança técnica.',
             stages: [
               {
                 title: 'Júnior → Pleno',
                 description:
-                  'Torne-se uma pessoa contribuidora autônoma com código limpo, design sustentável, testes automatizados, fundamentos de APIs e bancos de dados, debugging e hábitos estruturados de entrega.'
+                  'Ganhe autonomia com código sustentável, testes, APIs, bancos de dados, depuração e entregas confiáveis.'
               },
               {
                 title: 'Pleno → Engenheiro(a) Sênior',
                 description:
-                  'Desenvolva julgamento em design de sistemas, arquitetura distribuída, práticas de cloud e IaC, observabilidade em produção, triagem de incidentes e propostas técnicas escritas, como ADRs e RFCs.'
+                  'Fortaleça design de sistemas, arquitetura distribuída, cloud/IaC, observabilidade, incidentes, ADRs e RFCs.'
               },
               {
                 title: 'Engenheiro(a) Sênior → Tech Lead',
                 description:
-                  'Faça a transição da entrega individual para a liderança técnica do time: facilite decisões de design, alinhe-se com Product Owners e stakeholders, mentore colegas e equilibre qualidade técnica com entrega.'
+                  'Lidere decisões, alinhe stakeholders, mentore colegas e equilibre qualidade técnica e entrega.'
               }
             ],
             focusAreas: [],
             deliverables: [
-              'Revisões comentadas de código ou arquitetura',
-              'Simulações de design de sistemas ou cenários de liderança',
-              'Plano estruturado de crescimento para 30-60-90 dias'
-            ],
-            disclaimer: ''
+              'Revisões de código e arquitetura',
+              'Simulações de design de sistemas e liderança',
+              'Plano de crescimento para 30/60/90 dias'
+            ]
           },
           {
             id: 'international',
             title: 'Mentoria para carreira internacional em engenharia',
             audience:
-              'Profissionais de engenharia de software que buscam posições em outros países ou uma transição para equipes internacionais.',
+              'Profissionais que buscam vagas no exterior ou equipes internacionais.',
             stages: [],
             focusAreas: [
-              'Posicionamento de currículos e perfis profissionais para recrutadores internacionais e padrões de contratação globais.',
-              'Preparação para processos seletivos técnicos e comportamentais em várias etapas, em inglês.',
-              'Comunicação clara de decisões arquiteturais e trade-offs em equipes distribuídas e multiculturais.'
+              'Adapte currículo e perfil ao mercado internacional.',
+              'Prepare-se para entrevistas técnicas e comportamentais em inglês.',
+              'Comunique decisões e trade-offs em equipes distribuídas.'
             ],
             deliverables: [
-              'Revisão linha a linha de currículo e perfil em inglês',
-              'Checklist direcionado de busca de vagas internacionais e preparação para entrevistas'
-            ],
-            disclaimer:
-              'Compartilhamento prático de experiência de carreira; não constitui orientação jurídica, tributária, de visto ou imigração.'
+              'Revisão de currículo e perfil em inglês',
+              'Checklist de busca internacional e entrevistas'
+            ]
           }
         ],
         formats: [
           {
             title: 'Sessão de Diagnóstico',
             tier: 'Entrada',
-            cadence: 'Uma sessão ao vivo de 60 minutos, pré-análise assíncrona e plano de ação por escrito.'
+            cadence: 'Uma sessão de 60 minutos, pré-análise e plano de ação.'
           },
           {
             title: 'Sprint de Foco de 4 Semanas',
             tier: 'Início',
-            cadence: 'Quatro sessões semanais de 60 minutos, acompanhamentos assíncronos e plano de marcos para 30 dias.'
+            cadence: 'Quatro sessões semanais de 60 minutos, contatos assíncronos e plano de 30 dias.'
           },
           {
             title: 'Acompanhamento de Crescimento Quinzenal',
             tier: 'Continuidade principal',
-            cadence: 'Duas sessões de 60 minutos por mês e revisões assíncronas; mensal, com opção de pausar ou cancelar a qualquer momento.'
+            cadence: 'Duas sessões mensais de 60 minutos e revisões assíncronas. Pause ou cancele quando quiser.'
           },
           {
             title: 'Acompanhamento Assíncrono',
             tier: 'Baixa frequência',
-            cadence: 'Revisões assíncronas de código, ADRs ou currículo e uma conversa mensal de 30 minutos.'
+            cadence: 'Revisões de código, ADRs ou currículo e uma conversa mensal de 30 minutos.'
           }
-        ],
-        boundaries: [
-          'A mentoria se limita à experiência demonstrada como Technical Lead; não oferece coaching baseado em cargos de Staff ou Principal Engineer.',
-          'Não há garantias de ofertas de emprego, aprovação de vistos, promoções ou resultados salariais.',
-          'Não inclui escrever testes técnicos para candidatos nem assistência durante entrevistas ao vivo.'
         ]
       }
     },

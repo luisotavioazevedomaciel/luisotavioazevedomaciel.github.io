@@ -23,134 +23,145 @@ const credibility = services.mentoring.credibility.replace(
     <section id="consulting" class="card p-6 sm:p-8 lg:p-10" aria-labelledby="consulting-title">
       <header class="max-w-4xl">
         <p class="section-label">{copy.consultingTrack}</p>
-        <h2 id="consulting-title" class="mt-3 text-3xl font-bold tracking-tight text-[var(--color-foreground)] sm:text-4xl">
-          {copy.consultingTitle}
-        </h2>
+        <div class="mt-3 flex items-center gap-3 sm:gap-4">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-6 shrink-0 text-[var(--color-accent)] sm:size-7">
+            <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+          </svg>
+          <h2 id="consulting-title" class="min-w-0 text-3xl font-bold tracking-tight text-[var(--color-foreground)] sm:text-4xl">
+            {copy.consultingTitle}
+          </h2>
+        </div>
         <p class="mt-4 text-lg text-[var(--color-muted)]">{services.positioning}</p>
         <p class="mt-4 text-sm text-[var(--color-muted)]">
           <strong class="text-[var(--color-foreground)]">{copy.audience}:</strong> {services.audience}
         </p>
       </header>
 
-      <div class="mt-9">
-        <h3 class="text-xl font-semibold text-[var(--color-foreground)]">{copy.serviceAreas}</h3>
-        <div class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {services.areas.map((area) => (
-            <article class="rounded-xl border border-[var(--color-border)] p-5">
-              <h4 class="text-lg font-semibold text-[var(--color-foreground)]">{area.title}</h4>
-              <p class="mt-2 text-sm text-[var(--color-muted)]">{area.description}</p>
-            </article>
-          ))}
+      <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <h3 class="text-lg font-semibold text-[var(--color-foreground)]">{copy.serviceAreas}</h3>
+          <ul class="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {services.areas.map((area) => (
+              <li class="py-3">
+                <h4 class="font-semibold text-[var(--color-foreground)]">{area.title}</h4>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">{area.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div class="mt-9">
-        <h3 class="text-xl font-semibold text-[var(--color-foreground)]">{copy.packages}</h3>
-        <div class="mt-4 grid gap-4 lg:grid-cols-3">
-          {services.packages.map((pkg) => (
-            <article class="rounded-xl bg-[var(--color-accent-soft)] p-5">
-              <h4 class="text-lg font-semibold text-[var(--color-foreground)]">{pkg.title}</h4>
-              <p class="mt-3 text-sm text-[var(--color-muted)]">
-                <strong class="text-[var(--color-foreground)]">{copy.scope}:</strong> {pkg.scope}
-              </p>
-              <p class="mt-4 text-sm font-semibold text-[var(--color-foreground)]">{copy.deliverables}:</p>
-              <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--color-muted)]">
-                {pkg.deliverables.map((deliverable) => <li>{deliverable}</li>)}
-              </ul>
-            </article>
-          ))}
+        <div class="border-t border-[var(--color-border)] bg-[var(--color-accent-soft)] p-4 sm:p-5 lg:border-l lg:border-t-0 lg:p-6">
+          <h3 class="text-lg font-semibold text-[var(--color-foreground)]">{copy.packages}</h3>
+          <div class="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {services.packages.map((pkg) => (
+              <article class="py-3">
+                <h4 class="text-base font-bold text-[var(--color-foreground)]">{pkg.title}</h4>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">
+                  <strong class="text-[var(--color-foreground)]">{copy.scope}:</strong> {pkg.scope}
+                </p>
+                <p class="mt-2 text-sm text-[var(--color-muted)]">
+                  <strong class="text-[var(--color-foreground)]">{copy.deliverables}:</strong> {pkg.deliverables.join(' · ')}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
 
       <a
         href={content.contactCta.href}
-        class="mt-8 inline-flex min-h-11 items-center rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[var(--color-on-accent)] transition hover:bg-[var(--color-accent-hover)]"
+        class="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-[var(--color-border)] py-2 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-foreground)]"
       >
         {copy.consultingCta}
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4">
+          <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </a>
     </section>
 
-    <section id="mentoring" class="card bg-[var(--color-accent-soft)] p-6 sm:p-8 lg:p-10" aria-labelledby="mentoring-title">
+    <section id="mentoring" class="card p-6 sm:p-8 lg:p-10" aria-labelledby="mentoring-title">
       <header class="max-w-4xl">
         <p class="section-label">{copy.mentoringTrack}</p>
-        <h2 id="mentoring-title" class="mt-3 text-3xl font-bold tracking-tight text-[var(--color-foreground)] sm:text-4xl">
-          {copy.mentoringTitle}
-        </h2>
+        <div class="mt-3 flex items-center gap-3 sm:gap-4">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-6 shrink-0 text-[var(--color-accent)] sm:size-7">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m15.7 8.3-2.6 5.3-5.3 2.1 2.1-5.3 5.8-2.1Z" />
+          </svg>
+          <h2 id="mentoring-title" class="min-w-0 text-3xl font-bold tracking-tight text-[var(--color-foreground)] sm:text-4xl">
+            {copy.mentoringTitle}
+          </h2>
+        </div>
         <p class="mt-4 text-lg text-[var(--color-muted)]">{services.mentoring.positioning}</p>
         <p class="mt-4 text-sm text-[var(--color-muted)]">{credibility}</p>
       </header>
 
-      <div class="mt-9 grid gap-5 xl:grid-cols-2">
-        {services.mentoring.groups.map((group) => (
-          <article class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
-            <h3 class="text-xl font-semibold text-[var(--color-foreground)]">
-              {group.id === 'career' ? copy.careerGrowth : copy.international}
-            </h3>
-            <p class="mt-3 text-sm text-[var(--color-muted)]">
-              <strong class="text-[var(--color-foreground)]">{copy.audience}:</strong> {group.audience}
-            </p>
+      <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <h3 class="text-lg font-semibold text-[var(--color-foreground)]">{copy.mentoringPaths}</h3>
+          <div class="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {services.mentoring.groups.map((group) => (
+              <article class="py-4">
+                <h4 class="font-semibold text-[var(--color-foreground)]">
+                  {group.id === 'career' ? copy.careerGrowth : copy.international}
+                </h4>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">
+                  <strong class="text-[var(--color-foreground)]">{copy.audience}:</strong> {group.audience}
+                </p>
 
-            {group.stages.length > 0 && (
-              <div class="mt-5 space-y-3">
-                {group.stages.map((stage) => (
-                  <section class="rounded-lg border border-[var(--color-border)] p-4">
-                    <h4 class="font-semibold text-[var(--color-foreground)]">{stage.title}</h4>
-                    <p class="mt-2 text-sm text-[var(--color-muted)]">{stage.description}</p>
-                  </section>
-                ))}
-              </div>
-            )}
+                {group.stages.length > 0 && (
+                  <div class="mt-3 space-y-3">
+                    {group.stages.map((stage) => (
+                      <div>
+                        <h5 class="text-sm font-semibold text-[var(--color-foreground)]">{stage.title}</h5>
+                        <p class="mt-1 text-sm text-[var(--color-muted)]">{stage.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
-            {group.focusAreas.length > 0 && (
-              <div class="mt-5">
-                <h4 class="font-semibold text-[var(--color-foreground)]">{copy.focusAreas}</h4>
-                <ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-[var(--color-muted)]">
-                  {group.focusAreas.map((focusArea) => <li>{focusArea}</li>)}
-                </ul>
-              </div>
-            )}
+                {group.focusAreas.length > 0 && (
+                  <div class="mt-3">
+                    <h5 class="text-sm font-semibold text-[var(--color-foreground)]">{copy.focusAreas}</h5>
+                    <ul class="mt-1 space-y-1 text-sm text-[var(--color-muted)]">
+                      {group.focusAreas.map((focusArea) => <li>{focusArea}</li>)}
+                    </ul>
+                  </div>
+                )}
 
-            <div class="mt-5">
-              <h4 class="font-semibold text-[var(--color-foreground)]">{copy.deliverables}</h4>
-              <ul class="mt-2 list-disc space-y-2 pl-5 text-sm text-[var(--color-muted)]">
-                {group.deliverables.map((deliverable) => <li>{deliverable}</li>)}
-              </ul>
-            </div>
+                <p class="mt-3 text-sm text-[var(--color-muted)]">
+                  <strong class="text-[var(--color-foreground)]">{copy.deliverables}:</strong> {group.deliverables.join(' · ')}
+                </p>
 
-            {group.disclaimer && (
-              <p class="mt-5 rounded-lg bg-[var(--color-accent-soft)] p-4 text-sm text-[var(--color-muted)]">
-                <strong class="text-[var(--color-foreground)]">{copy.disclaimer}:</strong> {group.disclaimer}
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
-
-      <div class="mt-9">
-        <h3 class="text-xl font-semibold text-[var(--color-foreground)]">{copy.engagementFormats}</h3>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          {services.mentoring.formats.map((format) => (
-            <article class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">{format.tier}</p>
-              <h4 class="mt-2 text-lg font-semibold text-[var(--color-foreground)]">{format.title}</h4>
-              <p class="mt-2 text-sm text-[var(--color-muted)]">{format.cadence}</p>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div class="mt-9">
-        <h3 class="text-xl font-semibold text-[var(--color-foreground)]">{copy.boundaries}</h3>
-        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--color-muted)]">
-          {services.mentoring.boundaries.map((boundary) => <li>{boundary}</li>)}
-        </ul>
+        <div class="border-t border-[var(--color-border)] bg-[var(--color-accent-soft)] p-4 sm:p-5 lg:border-l lg:border-t-0 lg:p-6">
+          <h3 class="text-lg font-semibold text-[var(--color-foreground)]">{copy.engagementFormats}</h3>
+          <div class="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {services.mentoring.formats.map((format) => (
+              <article class="py-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h4 class="text-base font-bold text-[var(--color-foreground)]">{format.title}</h4>
+                  <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-muted)]">{format.tier}</p>
+                </div>
+                <p class="mt-1 text-sm text-[var(--color-muted)]">{format.cadence}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
       <a
         href={content.contactCta.href}
-        class="mt-8 inline-flex min-h-11 items-center rounded-full border border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)]"
+        class="mt-8 inline-flex min-h-11 items-center gap-2 border-b border-[var(--color-border)] py-2 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-foreground)]"
       >
         {copy.mentoringCta}
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-4">
+          <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </a>
     </section>
   </div>
