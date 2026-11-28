@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeStats from '../components/HomeStats.astro';
+import HeroPortrait from '../components/HeroPortrait.astro';
 import { siteContent, type Locale } from '../data/siteContent';
 import homePortrait from '../../homepage-image.png';
 
@@ -17,13 +17,7 @@ const content = siteContent[locale];
 >
   <section>
     <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-12">
-      <Image
-        src={homePortrait}
-        alt="Portrait of Luís Maciel"
-        width={480}
-        height={480}
-        class="order-first mx-auto aspect-square w-36 rounded-xl object-cover md:order-last md:w-80"
-      />
+      <HeroPortrait src={homePortrait} alt="Portrait of Luís Maciel" />
       <div class="max-w-3xl">
         <span class="eyebrow">{content.hero.eyebrow}</span>
         <h1 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-foreground)] sm:text-5xl lg:text-6xl">
@@ -48,7 +42,7 @@ const content = siteContent[locale];
     <div>
       <p class="section-label">Services</p>
       <h2 class="mt-2 text-xl font-semibold text-[var(--color-foreground)]">Consulting and mentoring for better engineering.</h2>
-      <p class="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">Practical support for teams building reliable systems and engineers growing their technical leadership.</p>
+      <p class="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">Practical support for teams building reliable systems and engineers looking for career guidance.</p>
     </div>
     <a href="/services/" class="mt-5 inline-flex shrink-0 rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] lg:mt-0">Explore services →</a>
   </section>
