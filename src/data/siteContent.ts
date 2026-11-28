@@ -262,7 +262,7 @@ export const siteContent = {
       eyebrow: 'Engenharia de Software & Liderança Técnica',
       title: 'Criando soluções.',
       subtitle: 'Guiando engenheiros.',
-      primaryCta: 'Explorar serviços',
+      primaryCta: 'Conheça os serviços',
       secondaryCta: 'Entre em contato',
       primaryHref: '/pt/servicos/',
       secondaryHref: '/pt/contato/'
