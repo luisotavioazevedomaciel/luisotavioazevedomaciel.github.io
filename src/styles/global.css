@@ -11,6 +11,10 @@
   --color-on-accent: #ffffff;
   --color-accent-soft: #f3f3f3;
   --color-highlight: #e5e5e5;
+  --color-inverse-surface: #000000;
+  --color-inverse-foreground: #ffffff;
+  --color-inverse-muted: rgba(255, 255, 255, 0.7);
+  --color-inverse-border: rgba(255, 255, 255, 0.2);
 }
 
 html[data-theme='dark'] {
@@ -24,6 +28,10 @@ html[data-theme='dark'] {
   --color-on-accent: #000000;
   --color-accent-soft: #171717;
   --color-highlight: #262626;
+  --color-inverse-surface: #f5f5f5;
+  --color-inverse-foreground: #111111;
+  --color-inverse-muted: rgba(0, 0, 0, 0.65);
+  --color-inverse-border: rgba(0, 0, 0, 0.2);
 }
 
 html {
@@ -66,6 +74,55 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.portrait-border {
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  padding: 1px;
+  border-radius: 0.75rem;
+  background: var(--color-border);
+}
+
+.portrait-border::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  border-radius: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(8rem circle at var(--spotlight-x) var(--spotlight-y),
+      var(--color-foreground),
+      transparent 72%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  transition: opacity 180ms ease-out;
+}
+
+.portrait-border img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: calc(0.75rem - 1px);
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.08));
+}
+
+.portrait-border:hover::before {
+  opacity: 1;
+}
+
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+  .portrait-border::before {
+    display: none;
   }
 }
 

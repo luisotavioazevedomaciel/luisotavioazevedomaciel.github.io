@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeStats from '../../components/HomeStats.astro';
+import HeroPortrait from '../../components/HeroPortrait.astro';
 import { siteContent, type Locale } from '../../data/siteContent';
 import homePortrait from '../../../homepage-image.png';
 
@@ -9,16 +9,10 @@ const locale: Locale = 'pt';
 const content = siteContent[locale];
 ---
 
-<BaseLayout title={`${content.name} | ${content.title}`} description={content.description} locale={locale} compactTop>
+<BaseLayout title={content.name} description={content.description} locale={locale} compactTop>
   <section>
     <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-12">
-      <Image
-        src={homePortrait}
-        alt="Retrato de Luis Maciel"
-        width={480}
-        height={480}
-        class="order-first mx-auto aspect-square w-36 rounded-xl object-cover md:order-last md:w-80"
-      />
+      <HeroPortrait src={homePortrait} alt="Retrato de Luís Maciel" />
       <div class="max-w-3xl">
         <span class="eyebrow">{content.hero.eyebrow}</span>
         <h1 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-foreground)] sm:text-5xl lg:text-6xl">
@@ -39,13 +33,27 @@ const content = siteContent[locale];
     <HomeStats locale={locale} stats={content.stats} />
   </section>
 
-  <section class="mt-16 border-y border-[var(--color-border)] bg-[var(--color-accent-soft)] px-5 py-8 sm:px-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-    <div>
-      <p class="section-label">Serviços</p>
-      <h2 class="mt-2 text-xl font-semibold text-[var(--color-foreground)]">Consultoria e mentoria para uma engenharia melhor.</h2>
-      <p class="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">Apoio prático para times que constroem sistemas confiáveis e engenheiros que desenvolvem sua liderança técnica.</p>
+  <section class="relative left-1/2 mt-16 min-h-[55svh] w-screen -translate-x-1/2 bg-[var(--color-inverse-surface)] text-[var(--color-inverse-foreground)]">
+    <div class="mx-auto grid min-h-[55svh] max-w-6xl items-center gap-10 px-6 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)] lg:gap-16 lg:px-8 lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-inverse-muted)]">Serviços</p>
+        <h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-[var(--color-inverse-foreground)] sm:text-4xl lg:text-5xl">Consultoria em engenharia de software e mentoria de carreira.</h2>
+        <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-inverse-muted)] sm:text-lg">Apoio técnico para sistemas confiáveis e carreiras em evolução.</p>
+      </div>
+      <div class="border-t border-[var(--color-inverse-border)] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <ul class="divide-y divide-[var(--color-inverse-border)]">
+          <li class="py-5 first:pt-0">
+            <h3 class="text-lg font-semibold text-[var(--color-inverse-foreground)]">Consultoria em engenharia</h3>
+            <p class="mt-1 text-sm text-[var(--color-inverse-muted)]">Arquitetura, nuvem, confiabilidade e entrega.</p>
+          </li>
+          <li class="py-5 last:pb-0">
+            <h3 class="text-lg font-semibold text-[var(--color-inverse-foreground)]">Mentoria individual em engenharia</h3>
+            <p class="mt-1 text-sm text-[var(--color-inverse-muted)]">Crescimento profissional, liderança técnica e transições internacionais.</p>
+          </li>
+        </ul>
+        <a href="/pt/servicos/" class="mt-8 inline-flex min-h-11 items-center rounded-full bg-[var(--color-inverse-foreground)] px-6 py-3 text-sm font-semibold text-[var(--color-inverse-surface)] transition hover:opacity-85">Conheça os serviços</a>
+      </div>
     </div>
-    <a href="/pt/servicos/" class="mt-5 inline-flex shrink-0 rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] lg:mt-0">Conheça os serviços →</a>
   </section>
 
 </BaseLayout>

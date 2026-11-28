@@ -1,5 +1,9 @@
 ## Development
 
+When making design or style changes, verify both dark and light modes.
+
+When making content or behavior changes, verify both English and Portuguese versions.
+
 When starting the dev server, use background mode:
 
 ```

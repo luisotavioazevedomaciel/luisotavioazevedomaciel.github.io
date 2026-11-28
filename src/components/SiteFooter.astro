@@ -5,9 +5,9 @@ const { locale = 'en' } = Astro.props as { locale?: Locale };
 const content = siteContent[locale];
 ---
 
-<footer class="border-t border-white/10 bg-black text-white">
+<footer class="border-t border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-foreground)]">
   <div class="mx-auto flex max-w-6xl flex-col-reverse items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
-    <p class="text-sm text-white/70">© 2026 Luís Maciel</p>
+    <p class="text-sm text-[var(--color-muted)]">© 2026 Luís Maciel</p>
     <div role="group" aria-label={locale === 'en' ? 'Social and contact links' : 'Links sociais e de contato'}>
       <ul class="flex justify-center gap-3">
         {content.contactLinks.map((link) => (
@@ -18,7 +18,7 @@ const content = siteContent[locale];
               title={link.label}
               target={link.icon === 'linkedin' ? '_blank' : undefined}
               rel={link.icon === 'linkedin' ? 'noopener noreferrer' : undefined}
-              class="grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:border-white hover:bg-white/10"
+              class="grid size-11 place-items-center rounded-full border border-[var(--color-border)] text-[var(--color-foreground)] transition hover:border-[var(--color-foreground)] hover:bg-[var(--color-accent-soft)]"
             >
               {link.icon === 'email' ? (
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="size-5">

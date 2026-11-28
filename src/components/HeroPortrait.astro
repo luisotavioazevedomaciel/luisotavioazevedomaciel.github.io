@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+}
+
+const { src, alt } = Astro.props;
+---
+
+<figure class="portrait-border order-first mx-auto w-36 md:order-last md:w-80" data-portrait-border>
+  <Image
+    src={src}
+    alt={alt}
+    width={480}
+    height={480}
+    class="aspect-square w-full rounded-xl object-cover"
+  />
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-portrait-border]').forEach((element) => {
+    element.addEventListener('pointermove', (event) => {
+      const bounds = element.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+
+      element.style.setProperty('--spotlight-x', `${x * 100}%`);
+      element.style.setProperty('--spotlight-y', `${y * 100}%`);
+    });
+  });
+</script>

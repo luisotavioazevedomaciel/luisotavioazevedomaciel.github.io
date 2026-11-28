@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeStats from '../components/HomeStats.astro';
+import HeroPortrait from '../components/HeroPortrait.astro';
 import { siteContent, type Locale } from '../data/siteContent';
 import homePortrait from '../../homepage-image.png';
 
@@ -10,20 +10,14 @@ const content = siteContent[locale];
 ---
 
 <BaseLayout
-  title={`${content.name} | ${content.title}`}
+  title={content.name}
   description={content.description}
   locale={locale}
   compactTop
 >
   <section>
     <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-12">
-      <Image
-        src={homePortrait}
-        alt="Portrait of Luis Maciel"
-        width={480}
-        height={480}
-        class="order-first mx-auto aspect-square w-36 rounded-xl object-cover md:order-last md:w-80"
-      />
+      <HeroPortrait src={homePortrait} alt="Portrait of Luís Maciel" />
       <div class="max-w-3xl">
         <span class="eyebrow">{content.hero.eyebrow}</span>
         <h1 class="mt-5 text-4xl font-black tracking-tight text-[var(--color-foreground)] sm:text-5xl lg:text-6xl">
@@ -44,13 +38,27 @@ const content = siteContent[locale];
     <HomeStats locale={locale} stats={content.stats} />
   </section>
 
-  <section class="mt-16 border-y border-[var(--color-border)] bg-[var(--color-accent-soft)] px-5 py-8 sm:px-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
-    <div>
-      <p class="section-label">Services</p>
-      <h2 class="mt-2 text-xl font-semibold text-[var(--color-foreground)]">Consulting and mentoring for better engineering.</h2>
-      <p class="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">Practical support for teams building reliable systems and engineers growing their technical leadership.</p>
+  <section class="relative left-1/2 mt-16 min-h-[55svh] w-screen -translate-x-1/2 bg-[var(--color-inverse-surface)] text-[var(--color-inverse-foreground)]">
+    <div class="mx-auto grid min-h-[55svh] max-w-6xl items-center gap-10 px-6 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)] lg:gap-16 lg:px-8 lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-inverse-muted)]">Services</p>
+        <h2 class="mt-4 max-w-3xl text-3xl font-semibold leading-tight text-[var(--color-inverse-foreground)] sm:text-4xl lg:text-5xl">Software engineering consulting and career mentoring.</h2>
+        <p class="mt-5 max-w-2xl text-base leading-7 text-[var(--color-inverse-muted)] sm:text-lg">Practical guidance for reliable systems and growing engineers.</p>
+      </div>
+      <div class="border-t border-[var(--color-inverse-border)] pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <ul class="divide-y divide-[var(--color-inverse-border)]">
+          <li class="py-5 first:pt-0">
+            <h3 class="text-lg font-semibold text-[var(--color-inverse-foreground)]">Engineering consulting</h3>
+            <p class="mt-1 text-sm text-[var(--color-inverse-muted)]">Architecture, cloud, reliability, and delivery.</p>
+          </li>
+          <li class="py-5 last:pb-0">
+            <h3 class="text-lg font-semibold text-[var(--color-inverse-foreground)]">1:1 engineering mentoring</h3>
+            <p class="mt-1 text-sm text-[var(--color-inverse-muted)]">Career growth, technical leadership, and international transitions.</p>
+          </li>
+        </ul>
+        <a href="/services/" class="mt-8 inline-flex min-h-11 items-center rounded-full bg-[var(--color-inverse-foreground)] px-6 py-3 text-sm font-semibold text-[var(--color-inverse-surface)] transition hover:opacity-85">Explore services</a>
+      </div>
     </div>
-    <a href="/services/" class="mt-5 inline-flex shrink-0 rounded-full border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] lg:mt-0">Explore services →</a>
   </section>
 
 </BaseLayout>
