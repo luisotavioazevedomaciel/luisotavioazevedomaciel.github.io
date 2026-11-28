@@ -47,7 +47,7 @@ const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYT
     {import.meta.env.PROD && cloudflareWebAnalyticsToken && (
       <script
         is:inline
-        defer
+        type="module"
         src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon={JSON.stringify({ token: cloudflareWebAnalyticsToken })}
       ></script>

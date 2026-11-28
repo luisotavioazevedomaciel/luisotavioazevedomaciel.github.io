@@ -17,13 +17,13 @@ Tracks page views, unique visits, referrers (LinkedIn, GitHub, Google), countrie
 2. Click **Add a site**, enter `luisotavioazevedomaciel.github.io` under **Set up hostname** (unproxied external site), and copy the generated beacon token.
 3. Add a repository Actions variable named `CLOUDFLARE_WEB_ANALYTICS_TOKEN` containing the generated beacon token. The deployment workflow passes it to the build as `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN`. For production builds outside GitHub Actions, set that `PUBLIC_` variable in the build environment. The token is included in the public page source; it is not a secret.
 
-4. `src/layouts/BaseLayout.astro` injects the deferred beacon before `</body>` only for production builds with a configured token:
+4. `src/layouts/BaseLayout.astro` injects the module beacon before `</body>` only for production builds with a configured token. Module scripts are deferred by the browser:
 
 ```astro
 {import.meta.env.PROD && import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN && (
   <script
     is:inline
-    defer
+    type="module"
     src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN })}
   ></script>
